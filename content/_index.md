@@ -28,9 +28,9 @@ sections:
     title: "{years} ans de pratique"
     items:
       - { year: 2017, text: "Premiers montages Arduino, fin du CM2" }
-      - { year: 2020, text: "Mon réseau Minecraft et ses bots Discord" }
-      - { year: 2023, text: "[NatsBridge](https://github.com/NhProGamer/NatsBridge) relie mes serveurs Minecraft entre eux" }
-      - { year: 2024, text: "[Clown School](/projects/clown-school/), mon premier client" }
-      - { year: 2025, text: "[dynamo](https://github.com/NhProGamer/dynamo), ma première brique open source" }
-      - { year: 2026, text: "[OrionAuth](/projects/orionauth/), et [Comptoir](/projects/comptoir/) pour Bleitsan" }
+      - { year: 2020, branch: minecraft, text: "NhSoul, mon serveur Minecraft, son launcher et ses bots Discord" }
+      - { year: 2023, branch: minecraft, text: "NhDynamo, mon premier outil Java pour piloter mes serveurs" }
+      - { year: 2024, text: "Je passe au Go, et [Clown School](/projects/clown-school/) devient mon premier client" }
+      - { year: 2025, text: "[dynamo](https://github.com/NhProGamer/dynamo) et [NatsBridge](https://github.com/NhProGamer/NatsBridge) publiés en open source" }
+      - { year: 2026, text: "[OrionAuth](/projects/orionauth/), [OrionDrive](/projects/oriondrive/), et [Comptoir](/projects/comptoir/) pour Bleitsan" }
 ---
