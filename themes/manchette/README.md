@@ -70,7 +70,7 @@ est signalé au build.
 ```yaml
 hero:
   hello: "Bonjour, je suis"
-  lead: "Développeur de {age} ans à Lens, je code depuis mes {since} ans."
+  lead: "Développeur de {age} ans à Lens, je code depuis mes {since} ans."   # Markdown accepté (liens)
   actions:
     - { label: "Voir les projets", url: "#projets" }
     - { label: "Mon CV", url: "/cv/", style: "quiet" }

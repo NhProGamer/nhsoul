@@ -17,7 +17,7 @@
     </h1>
     <div class="hero__foot">
       {{- with .lead }}
-      <p class="lead">{{ partial "fill.html" . }}</p>
+      <p class="lead">{{ partial "fill.html" . | markdownify }}</p>
       {{- end }}
       {{- with .actions }}
       <div class="hero__acts">
