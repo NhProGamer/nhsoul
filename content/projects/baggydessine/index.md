@@ -16,10 +16,11 @@ facts:
 shots:
 - image: images/screen-visite-desktop.webp
   kind: wide
-  alt: "La visite guidée sur ordinateur : la toile Zombie repérée dans la galerie, sa fiche et la barre de visite"
-- image: images/screen-visite-phone.webp
+  video: images/visite-guidee.mp4
+  alt: "La visite guidée sur ordinateur : elle se lance, puis passe de toile en toile avec la fiche de chaque œuvre"
+- image: images/screen-baggydessine-phone.webp
   kind: phone
-  alt: La même étape de la visite sur téléphone
+  alt: La page Baggydessine sur téléphone, avec ses chiffres d’audience
 choices:
 - title: Des pages prêtes avant le JavaScript
   text: Astro génère chaque page au build. Vue ne se charge que sur les blocs interactifs, comme la visite et les livrets ; l’accueil s’affiche sans aucun script.

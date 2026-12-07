@@ -16,10 +16,11 @@ facts:
 shots:
 - image: images/screen-visite-desktop.webp
   kind: wide
-  alt: "The guided tour on a computer: the painting Zombie marked in the gallery, its card and the tour bar"
-- image: images/screen-visite-phone.webp
+  video: images/visite-guidee.mp4
+  alt: "The guided tour on a computer: it starts, then moves from canvas to canvas with each artwork’s card"
+- image: images/screen-baggydessine-phone.webp
   kind: phone
-  alt: The same tour step on a phone
+  alt: The Baggydessine page on a phone, with its audience figures
 choices:
 - title: Pages ready before any JavaScript
   text: Astro renders every page at build time. Vue only loads on the interactive blocks, such as the tour and the booklets; the home page shows without any script.
