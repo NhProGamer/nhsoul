@@ -4,7 +4,7 @@ title: "Accueil"
 aliases: ["/about/"]
 hero:
   hello: "Bonjour, je suis"
-  lead: "Développeur backend en alternance chez Elosi, je fais tourner des logiciels en production depuis 2024."
+  lead: "Développeur backend en alternance chez [Elosi](https://www.elosi.com/), je fais tourner des logiciels en prod’ depuis 2024."
   actions:
     - { label: "Voir les projets", url: "#projets" }
     - { label: "Mon CV", url: "/cv/", style: "quiet" }

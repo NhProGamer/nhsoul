@@ -3,7 +3,7 @@ title: "Home"
 aliases: ["/about/"]
 hero:
   hello: "Hello, I am"
-  lead: "Backend developer on a work-study contract at Elosi, running software in production since 2024."
+  lead: "Backend developer on a work-study contract at [Elosi](https://www.elosi.com/), running software in prod since 2024."
   actions:
     - { label: "See the projects", url: "#projects" }
     - { label: "My CV", url: "/cv/", style: "quiet" }
