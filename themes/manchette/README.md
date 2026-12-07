@@ -114,7 +114,7 @@ crée le fichier depuis l'archétype, qui documente chaque champ. En bref :
 | `year` | colonne de droite de l'index |
 | `link` + `build.render: never` | projet sans page, qui pointe ailleurs |
 | `facts` | liste `label` / `value` en tête de page ; `value` accepte du Markdown (liens) |
-| `shots` | captures : `image`, `kind` (`wide`, `phone`, `half`), `alt`, `caption` |
+| `shots` | captures : `image`, `kind` (`wide`, `phone`, `half`), `alt`, `caption`, `video` (MP4 en boucle, muette, `image` sert d’affiche ; lue quand elle est visible, sauf si l’animation est réduite) |
 | `choices` | décisions et leur raison |
 | `now` | où en est le projet |
 | `tech` | `facts` et `text` pour les développeurs |

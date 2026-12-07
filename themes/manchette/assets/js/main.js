@@ -65,6 +65,19 @@
     });
   }
 
+  // Looping shots play while they are in view. With reduced motion, or if
+  // the browser refuses to play, they keep their poster and controls.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) v.play().then(function () { v.controls = false; }).catch(function () {});
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('video[data-loop]').forEach(function (v) { vo.observe(v); });
+  }
+
   // The small-screen menu closes after a choice, on Escape and on a click outside.
   var menu = document.querySelector('.menu');
   if (menu) {
