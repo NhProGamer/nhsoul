@@ -30,7 +30,7 @@ sections:
       - { year: 2017, text: "Premiers montages Arduino, fin du CM2" }
       - { year: 2020, branch: minecraft, text: "NhSoul, mon serveur Minecraft, son launcher et ses bots Discord" }
       - { year: 2023, branch: minecraft, text: "NhDynamo, mon premier outil Java pour piloter mes serveurs" }
-      - { year: 2024, text: "Je passe au Go, et je livre [Clown School](/projects/clown-school/) à Baggydessine, mon premier client" }
+      - { year: 2024, text: "Je passe au Go, et je livre [Clown School](/projects/clown-school/) à [Baggydessine](https://baggydessine.fr/), mon premier client" }
       - { year: 2025, text: "[dynamo](https://github.com/NhProGamer/dynamo) et [NatsBridge](https://github.com/NhProGamer/NatsBridge) publiés en open source" }
       - { year: 2026, text: "[OrionAuth](/projects/orionauth/), [OrionDrive](/projects/oriondrive/), et [Comptoir](/projects/comptoir/) pour [Bleitsan](https://bleitsan.fr/)" }
 ---
