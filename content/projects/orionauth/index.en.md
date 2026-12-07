@@ -3,9 +3,7 @@ title: OrionAuth
 weight: 4
 summary: The sign-in system behind my clients’ products.
 status: In production since 2026
-tile:
-  image: images/login-clown-school.webp
-  alt: The OrionAuth sign-in screen in Clown School colours
+year: '2026'
 facts:
 - label: For
   value: Clown School and my own tools

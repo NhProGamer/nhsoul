@@ -5,6 +5,7 @@ summary: An artist’s website, with exhibitions to visit in 360°.
 status: Live since December 2026
 tile:
   image: images/screen-visite-desktop.webp
+  position: 85% 0%
   alt: The guided 360° tour of the Introspection exhibition, on the painting Zombie
 facts:
 - label: For

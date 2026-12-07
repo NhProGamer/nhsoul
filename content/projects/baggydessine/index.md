@@ -5,6 +5,7 @@ summary: Le site d’un artiste, avec ses expositions à visiter en 360°.
 status: En ligne depuis décembre 2026
 tile:
   image: images/screen-visite-desktop.webp
+  position: 85% 0%
   alt: La visite guidée 360° de l’exposition Introspection, sur la toile Zombie
 facts:
 - label: Pour

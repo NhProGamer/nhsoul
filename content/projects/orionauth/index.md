@@ -3,9 +3,7 @@ title: OrionAuth
 weight: 4
 summary: Le système de connexion de mes clients.
 status: En production depuis 2026
-tile:
-  image: images/login-clown-school.webp
-  alt: L’écran de connexion OrionAuth aux couleurs de Clown School
+year: '2026'
 facts:
 - label: Pour
   value: Clown School et mes outils
