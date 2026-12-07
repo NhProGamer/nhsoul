@@ -90,10 +90,12 @@ sections:
   - type: steps                    # verbes géants et leur phrase
     title: "…"
     items: [{ title: "Comprendre", text: "…" }]
-  - type: timeline                 # règle graduée, une colonne par année
+  - type: timeline                 # un `git log --graph`, le plus récent en haut
     id: parcours
     title: "{years} ans de pratique"   # {age}, {since}, {years} acceptés
     items: [{ year: 2017, text: "…" }]   # text accepte du Markdown (liens)
+    # branch: "…" place l'item sur une branche annexe, fusionnée ensuite
+    # dans la ligne principale (une seule branche à la fois)
 ```
 
 Pour ajouter un type de section, créer `layouts/_partials/sections/<type>.html`

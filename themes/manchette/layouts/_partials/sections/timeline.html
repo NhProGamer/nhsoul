@@ -1,33 +1,30 @@
-{{- /* Timeline as a graduated ruler: one column per year from the first
-       event to the last, so the gaps and the busy years show at their real
-       scale. Years without an event keep a tick and are hidden from screen
-       readers. Item text accepts inline Markdown, for links to projects. */}}
-{{- $items := .s.items }}
-{{- $first := 9999 }}{{ $last := 0 }}
-{{- range $items }}{{ $y := int .year }}{{ if lt $y $first }}{{ $first = $y }}{{ end }}{{ if gt $y $last }}{{ $last = $y }}{{ end }}{{ end }}
-{{- /* Years with an event get two shares of the width, empty years one:
-       the scale stays readable and event texts get room to wrap. */}}
-{{- $cols := slice }}
-{{- if $last }}{{ range $y := seq $first $last }}{{ $cols = $cols | append (cond (gt (len (where $items "year" $y)) 0) "minmax(0, 2fr)" "minmax(0, 1fr)") }}{{ end }}{{ end }}
+{{- /* Timeline as a `git log --graph`: newest first, items without a branch
+       on the main line, items with `branch` on a side line opened and merged
+       back around them. The graph is drawn in text and hidden from screen
+       readers, which get the list of years. Item text accepts inline
+       Markdown, for links to projects.
+       shortcut: one side branch at a time, nested branches need a lane model. */}}
+{{- $items := sort .s.items "year" "desc" }}
 <section class="path"{{ with .s.id }} id="{{ . }}"{{ end }} aria-labelledby="sec-{{ .i }}">
   <div class="container">
     <h2 id="sec-{{ .i }}">{{ partial "fill.html" .s.title }}</h2>
-    {{- if $last }}
-    <ol class="ruler" style="{{ printf "--cols: %s" (delimit $cols " ") | safeCSS }}">
-      {{- range $y := seq $first $last }}
-        {{- $events := where $items "year" $y }}
-        {{- if $events }}
-          {{- $age := partial "age.html" (dict "at" (time.AsTime (printf "%d-12-31" $y))) }}
-      <li class="ruler__year is-event">
-        <b>{{ $y }}</b>
-        {{- if $age }}<small>{{ T "ageYears" $age }}</small>{{ end }}
-        {{- range $events }}<p>{{ .text | markdownify }}</p>{{ end }}
-      </li>
-        {{- else }}
-      <li class="ruler__year" aria-hidden="true"><span>{{ $y }}</span></li>
+    <ol class="log">
+      {{- $prev := "" }}
+      {{- range $n, $it := $items }}
+        {{- $cur := $it.branch | default "" }}
+        {{- if and $n (not $prev) $cur }}
+      <li class="log__edge" aria-hidden="true"><span class="log__g">|\</span></li>
+        {{- else if and $prev (not $cur) }}
+      <li class="log__edge" aria-hidden="true"><span class="log__g">|/</span></li>
         {{- end }}
+        {{- $age := partial "age.html" (dict "at" (time.AsTime (printf "%d-12-31" (int $it.year)))) }}
+      <li>
+        <span class="log__g" aria-hidden="true">{{ cond (ne $cur "") "| *" "*" }}</span>
+        <b class="log__y">{{ $it.year }}</b>
+        <p>{{ $it.text | markdownify }}{{ with $age }} <small>{{ T "ageYears" . }}</small>{{ end }}</p>
+      </li>
+        {{- $prev = $cur }}
       {{- end }}
     </ol>
-    {{- end }}
   </div>
 </section>
