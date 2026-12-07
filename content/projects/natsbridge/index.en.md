@@ -1,6 +1,6 @@
 ---
 title: NatsBridge
-weight: 7
+weight: 8
 summary: Linking Minecraft servers
 year: '2025'
 link: https://github.com/NhProGamer/NatsBridge

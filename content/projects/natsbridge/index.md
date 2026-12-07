@@ -1,6 +1,6 @@
 ---
 title: NatsBridge
-weight: 7
+weight: 8
 summary: Relier des serveurs Minecraft
 year: '2025'
 link: https://github.com/NhProGamer/NatsBridge

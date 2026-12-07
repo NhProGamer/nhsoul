@@ -1,6 +1,6 @@
 ---
 title: dynamo
-weight: 8
+weight: 9
 summary: A self-running Minecraft network
 year: '2025'
 link: https://github.com/NhProGamer/dynamo

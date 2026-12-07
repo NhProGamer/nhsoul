@@ -1,6 +1,6 @@
 ---
 title: mx4
-weight: 5
+weight: 6
 summary: Ma souris Logitech sous Linux
 year: '2026'
 facts:

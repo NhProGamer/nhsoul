@@ -1,6 +1,6 @@
 ---
 title: Shamus
-weight: 6
+weight: 7
 summary: An online Werewolf game
 year: Since 2020
 facts:

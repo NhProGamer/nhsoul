@@ -1,6 +1,6 @@
 ---
 title: mx4
-weight: 5
+weight: 6
 summary: My Logitech mouse on Linux
 year: '2026'
 facts:

@@ -1,6 +1,6 @@
 ---
 title: OrionAuth
-weight: 3
+weight: 4
 summary: The sign-in system behind my clients’ products.
 status: In production since 2026
 tile:

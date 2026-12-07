@@ -1,6 +1,6 @@
 ---
 title: Shamus
-weight: 6
+weight: 7
 summary: Un Loup-Garou en ligne
 year: Depuis 2020
 facts:
