@@ -33,6 +33,9 @@ params:
     coding_since: 2017            # « {since} » (âge) et « {years} » (années de pratique)
     photo: "images/pfp-min.jpg"   # chemin sous assets/, redimensionné par Hugo
   favicon: "/favicon.svg"         # optionnel
+  appleTouchIcon: "/apple-touch-icon.png"  # optionnel, PNG 180x180 opaque
+  ogImage: "/images/og.png"       # optionnel, 1200x630, aperçu des liens partagés
+                                  # (un billet prend son featured_image)
   manchette:
     hue: 292                      # teinte OKLCH de toute la palette
 

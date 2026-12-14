@@ -2,8 +2,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
 <title>{{ $title }}</title>
-{{- with or .Description .Summary site.Params.description }}
-<meta name="description" content="{{ . | plainify | truncate 160 }}">
+{{- $desc := "" }}
+{{- with or .Description .Summary site.Params.description }}{{ $desc = . | plainify | truncate 160 }}{{ end }}
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
 {{- end }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
@@ -23,4 +25,22 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('manchette-theme');if(t)document.documentElement.dataset.theme=t;if(sessionStorage.getItem('manchette-hero'))document.documentElement.classList.add('hero-seen');}catch(e){}</script>
 {{- with site.Params.favicon }}
 <link rel="icon" href="{{ . | relURL }}">
+{{- end }}
+{{- with site.Params.appleTouchIcon }}
+<link rel="apple-touch-icon" href="{{ . | relURL }}">
+{{- end }}
+{{- /* Link previews (LinkedIn, Discord, Mastodon): a post shows its own
+       featured image, every other page the site-wide ogImage. */}}
+<meta property="og:type" content="{{ cond (eq .Section "blog") "article" "website" }}">
+<meta property="og:title" content="{{ $title }}">
+{{- with $desc }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{- $og := "" }}
+{{- with site.Params.ogImage }}{{ $og = . | absURL }}{{ end }}
+{{- with .Params.featured_image }}{{ with $.Resources.Get . }}{{ $og = (.Fill "1200x630 top jpg q85").Permalink }}{{ end }}{{ end }}
+{{- with $og }}
+<meta property="og:image" content="{{ . }}">
+<meta name="twitter:card" content="summary_large_image">
 {{- end }}
