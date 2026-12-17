@@ -1,0 +1,34 @@
+# Push sur main : construit l'image, la publie sur ghcr.io, puis demande au serveur de la deployer.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/nhprogamer/nhsoul:latest
+            ghcr.io/nhprogamer/nhsoul:${{ github.sha }}
+
+      - name: Deployer sur le serveur
+        run: |
+          curl -fsS -X POST -H "X-Deploy-Token: ${{ secrets.DEPLOY_TOKEN }}" https://materia.nhsoul.fr/hooks/update
