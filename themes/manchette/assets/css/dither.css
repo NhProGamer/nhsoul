@@ -1,0 +1,54 @@
+/* ---- dither: section edges in 1-bit dots ----
+   The masks are Bayer-dithered gradients from assets/dither, inlined, read
+   as luminance (white shows) and drawn pixelated so the dots stay square. */
+:root {
+  --fade-up: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAACgAQAAAABFsVOBAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAAB3YoTpAAAAAd0SU1FB+oMEREMDO65hd8AAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMTdUMTc6MTI6MTIrMDA6MDBr08uXAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTE3VDE3OjEyOjEyKzAwOjAwGo5zKwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0xN1QxNzoxMjoxMiswMDowME2bUvQAAABKSURBVCjPrcyxCQAwDANBb6D9t9QGn152IOCouEp81ee53NgcbTcuPyevP5UqGXvDcdOTpGT6IZRceiSbHkDy+4dxY+rhxqb3yAESyoUg5qJOrwAAAABJRU5ErkJggg==");
+  --fade-down: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoEAAAAADq0nsGAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRP//FKsxzQAAAAd0SU1FB+oMEREMDO65hd8AAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMTdUMTc6MTI6MTIrMDA6MDBr08uXAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTE3VDE3OjEyOjEyKzAwOjAwGo5zKwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0xN1QxNzoxMjoxMiswMDowME2bUvQAAABWSURBVEjHY/z/n4EiwESZ9lEDBocBLDAGIyOEhqULYvkD7wWKDWAklBfQ/T74vDCaDqiRDmAMdL+hA1zyA+8F6uWFEZwORgGWdIAOCMkPfDSOpgMqAAAxbyJA6xbAcwAAAABJRU5ErkJggg==");
+  --halo: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAIwAQAAAACwimzCAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAAB3YoTpAAAAAd0SU1FB+oMEgcJBeAMuRIAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMThUMDc6MDk6MDUrMDA6MDBIVVf8AAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTE4VDA3OjA5OjA1KzAwOjAwOQjvQAAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0xOFQwNzowOTowNSswMDowMG4dzp8AAAPcSURBVHja7Z1BjoMwDEW5Afe/pW+QkToQ4iSOnRSp5uMfsZnFW3z0GIdSum2RSCTiIpTX9jkCE4lE7g0xKWlVUEhMRMnRMx3Har+QmEgnpK73YiLD0L+UdWb7hcREumESUnXYRwJITGSQ3KgUm6CQmIgQpqXQrmEggMTU2fP6KhiYoZR2OSExESFDLbuCvgdTZu+u6eBgTGLqckJieMefnvfjWP3ngIExisnkfAuG9yuvqdOEgjGLOZYTEtN0XGfecgzMhJiFnO/ANP2W1/Odq2k8YTiYKTFlOSExVcf9zP1rwMBMiinJCYlh7V5ifpKOoxTUcpKAMJNiHi2/A8NalmN3HAOzIGZPTkhM1W8WM7H1EXTacAjMgpp0j+H+MT0xU+45X9WtjuNgFsTsqQmJqcTcWzHPpk2OY2EWGqbOMACJ6YuZrpwN76ZbHjiYpUFAnCiwMJWYfAxIx3HpqTmOhVkUk9pThYdRxWzkXPP7gZhFNWs5ITGVmlxM1nA5DmiGg2CW1SSCx7RqNmLmng0zBRJmJGb6LLnhQk5IDFOzL2Yhp22igMGM1EzHYZATElOrKYjJ1ByfKhDMaBBIxZLVxMUwMUs1uw2rjqNhRmLq13RsTG752nhIsexhkDCSmsmoJgFjmJynmuI1Xd3DYGEGV/T/0CDgmKJjdRSwbX1BMKSpmQZyWiaKB2OYmB4mCl8YybpLTVFOy0TxaExueVfUnJsoEDBDNdM9E8VTMUzO308UvjC+JgpfmKLjX08UvjDqKPDtHZMHY5iYHiYKXxjZuwffeLkJk1v2cMfEF8bXHRNfGCbn7z8R8oXRPsoZBhxTdDx2M4tp/AT66Rjtwf/xfrWeKLAwlZrmR1XGOxgYjK8nXnxhipYvN1s77c/04mAWH4zrPmGHhqnU/PUTvb4wvp7o9YXpuZnbTWfLu/WJXiSMryd6fWEaOYUvGpn8xsP4+saSL0zHzZ03XUT1GwijbT6MYkJiGjn3e76RDYNZu6a/A1N0XMm5z/uNhFlQc+uoCYlhDXcHgnOnOmM4DGbtO7HvwLCW5djfcIWDOdScfBVebxTFw1z9Cq/Cq16Hp54mJIyvN+r5wvCezymSSWmdJtAwk9sPSUxITNXwYM2cKBjM7BsU34QRmp4ZQDExZB8HRmMAJEbod9VuPIyvX0TwhWl7vo4vgoAhy0CgiwmJaRv+0m8sjGmK1NuFxESEEN+CbE2zNjEhMRElNBoJtv+Pb0y/aAmIiYihdlHnb6/ERNR0J8n5biExESE0XOYrOiQmooTYTLmtdguJiYiRxQxMJBK5P1QdgYlEIl/kD0ghCD03HIanAAAAAElFTkSuQmCC");
+  --checker: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAEAQAAAACBiqPTAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAAB3YoTpAAAAAd0SU1FB+oMEgY7BQy+h1QAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTItMThUMDY6NTk6MDUrMDA6MDDklCI7AAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEyLTE4VDA2OjU5OjA1KzAwOjAwlcmahwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMi0xOFQwNjo1OTowNSswMDowMMLcu1gAAAAQSURBVAjXYzBgMGA4wHAAAAVIAeGAQfA0AAAAAElFTkSuQmCC");
+}
+.foot::before, .work::after, .page__head::after, .next::after, .hero .container::before, .btn::before, .tile:has(figure)::before { image-rendering: pixelated; mask-mode: luminance; }
+
+/* Section edges: the work section's rule frays downwards, the dark footer
+   band rises out of the page in dots instead of a hard line. */
+.work { position: relative; }
+.work::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: var(--color-ink); mask: var(--fade-down) 0 0 / 32px 40px repeat-x; mask-mode: luminance; pointer-events: none; }
+.foot { position: relative; margin-top: 160px; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: var(--band-bg); mask: var(--fade-up) 0 0 / 32px 160px repeat-x; mask-mode: luminance; pointer-events: none; }
+.page__head { position: relative; }
+.page__head::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 40px; background: var(--color-ink); mask: var(--fade-down) 0 0 / 32px 40px repeat-x; mask-mode: luminance; pointer-events: none; }
+
+/* The "next project" link opens with the same thick rule: it frays too.
+   Rule of the theme: 4px rules fray, 2px rules (timeline, steps) stay. */
+.next { position: relative; }
+.next::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: var(--color-ink); mask: var(--fade-down) 0 0 / 32px 40px repeat-x; mask-mode: luminance; pointer-events: none; }
+
+/* Pressable things cast a 50% dot shadow, like a 1-bit UI: the button
+   shows it on hover or keyboard focus and sinks into it when pressed. */
+/* No isolation on .btn: a z-index -1 child of a stacking context paints
+   over that context's own background, so the dots would cover the button.
+   The shadow joins the nearest ancestor context instead, which must be
+   one (hero container, footer) for it to show above their backgrounds.
+   For the same reason the button never moves: a transform would make it
+   a stacking context again. */
+.btn { position: relative; }
+.foot { isolation: isolate; }
+.btn::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--color-ink); mask: var(--checker) 0 0 / 4px 4px repeat; mask-mode: luminance; opacity: 0; transition: translate var(--dur-short) var(--ease-out), opacity var(--dur-micro) steps(2); pointer-events: none; }
+.btn:hover::before, .btn:focus-visible::before { opacity: 1; translate: 4px 4px; }
+.btn:active::before { translate: 1px 1px; }
+.foot .btn::before { background: var(--band-ink); }
+
+/* Picture tiles: the same dot shadow sits under the screenshot on hover. */
+.tile:has(figure) { position: relative; isolation: isolate; }
+.tile:has(figure)::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: clamp(320px, 32vw, 460px); z-index: -1; border-radius: var(--radius-card); background: var(--color-accent); mask: var(--checker) 0 0 / 4px 4px repeat; mask-mode: luminance; opacity: 0; transition: opacity var(--dur-short) steps(2), translate var(--dur-short) var(--ease-out); pointer-events: none; }
+.tile:has(figure) figure { transition: transform var(--dur-short) var(--ease-out); }
+a.tile:hover figure, a.tile:focus-visible figure { transform: translate(-6px, -6px); }
+a.tile:hover::before, a.tile:focus-visible::before { opacity: 1; translate: 6px 6px; }
+
+/* Hero: a dithered halo in the free corner, behind the name. The quiet
+   button gets the page colour so the dots do not show through it. */
+.hero .btn--quiet { background: var(--color-paper); }
+.hero .container { position: relative; isolation: isolate; }
+.hero .container::before { content: ""; position: absolute; z-index: -1; right: calc(var(--gutter) * -1 - 80px); top: 50%; width: 440px; height: 440px; translate: 0 -58%; background: color-mix(in oklab, var(--color-accent) 30%, var(--color-paper)); mask: var(--halo) center / 440px 440px no-repeat; mask-mode: luminance; pointer-events: none; }
+/* On phones the text fills the width: the halo would sit under it. */
+@media (max-width: 40rem) { .hero .container::before { display: none; } }
