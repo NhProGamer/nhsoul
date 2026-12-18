@@ -47,7 +47,7 @@ html:not(.js) .bar button { display: none; }
 .contact { display: grid; gap: 1mm; font-size: 8.8pt; text-align: right; color: var(--color-ink-2); }
 .contact li, .contact a { display: flex; justify-content: flex-end; align-items: center; gap: 1.5mm; }
 .contact .icon { width: 1.15em; height: 1.15em; color: var(--color-accent); }
-.contact a:hover { color: var(--color-accent); }
+.contact a:hover, .contact a:focus-visible { color: var(--color-accent); }
 
 .cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 9mm; margin-top: 5mm; }
 .cols section + section { margin-top: 4.5mm; }
