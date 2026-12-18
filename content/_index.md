@@ -22,7 +22,7 @@ sections:
       - { key: "Reviewed-by", value: "Néo Huyghe" }
       - { key: "Tested-by", value: "Néo Huyghe" }
       - { key: "Deployed-by", value: "Néo Huyghe" }
-      - { key: "On-call", value: "Néo Huyghe" }
+      - { key: "Maintained-by", value: "Néo Huyghe" }
   - type: timeline
     id: parcours
     title: "{years} ans de pratique"
