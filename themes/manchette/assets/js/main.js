@@ -13,11 +13,18 @@
       btn.querySelector('.theme__label').textContent = btn.title = dark ? btn.dataset.light : btn.dataset.dark;
       btn.setAttribute('aria-pressed', String(dark));
     };
-    btn.addEventListener('click', function () {
+    var swap = function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       try { localStorage.setItem('manchette-theme', next); } catch (e) {}
       label();
+    };
+    btn.addEventListener('click', function () {
+      // The new theme wipes in behind a band of dots (dither.css); without
+      // view transitions or with reduced motion it just switches.
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+      root.classList.add('theme-swap');
+      document.startViewTransition(swap).finished.finally(function () { root.classList.remove('theme-swap'); });
     });
     label();
   }
